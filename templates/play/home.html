@@ -1,0 +1,60 @@
+<!-- templates/play/home.html -->
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>دوز 12 — دخول</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-100 to-slate-200">
+  <div class="max-w-4xl mx-auto py-14 px-4">
+    <div class="bg-white/90 backdrop-blur rounded-3xl shadow-2xl p-0 overflow-hidden">
+  <div class="bg-gradient-to-l from-indigo-600 to-violet-600 text-white p-8 md:p-10">
+    <h1 class="text-4xl font-extrabold mb-2 text-center">🎮 دوز 12</h1>
+    <p class="opacity-90 text-center max-w-2xl mx-auto">اختر كيف تريد البدء — أنشئ غرفة جديدة، أو ادخل إلى غرفة موجودة، أو شاهد المباراة.</p>
+  </div>
+  <div class="p-6 md:p-10">
+    <div class="grid md:grid-cols-3 gap-6">
+      <form method="post" action="/create/" class="group border rounded-2xl p-6 shadow-sm hover:shadow transition">
+        {% csrf_token %}
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold">إنشاء غرفة</h2>
+          <span class="text-2xl">🏠</span>
+        </div>
+        <label class="block text-sm mb-1">اسمك</label>
+        <input name="name" required maxlength="24" class="w-full border rounded-lg px-3 py-2 mb-4" placeholder="مثال: علي"/>
+        <button class="w-full bg-indigo-600 group-hover:bg-indigo-700 text-white rounded-lg py-2 font-semibold">إنشاء</button>
+        <p class="text-xs text-gray-500 mt-3">تحصل على رمز لمشاركته مع صديقك.</p>
+      </form>
+
+      <form method="post" action="/join/" class="group border rounded-2xl p-6 shadow-sm hover:shadow transition">
+        {% csrf_token %}
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold">الدخول كلاعب</h2>
+          <span class="text-2xl">🎯</span>
+        </div>
+        <label class="block text-sm mb-1">اسمك</label>
+        <input name="name" required maxlength="24" class="w-full border rounded-lg px-3 py-2 mb-2" placeholder="مثال: مصطفى"/>
+        <label class="block text-sm mb-1 mt-2">رمز الغرفة</label>
+        <input name="code" required class="w-full border rounded-lg px-3 py-2 mb-4" placeholder="مثال: abc12"/>
+        <button class="w-full bg-emerald-600 group-hover:bg-emerald-700 text-white rounded-lg py-2 font-semibold">دخول</button>
+      </form>
+
+      <form method="post" action="/spectate/" class="group border rounded-2xl p-6 shadow-sm hover:shadow transition">
+        {% csrf_token %}
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-lg font-bold">الدخول كمشاهد</h2>
+          <span class="text-2xl">👀</span>
+        </div>
+        <label class="block text-sm mb-1">اسمك (اختياري)</label>
+        <input name="name" maxlength="24" class="w-full border rounded-lg px-3 py-2 mb-2" placeholder="مشاهد"/>
+        <label class="block text-sm mb-1 mt-2">رمز الغرفة</label>
+        <input name="code" required class="w-full border rounded-lg px-3 py-2 mb-4" placeholder="مثال: abc12"/>
+        <button class="w-full bg-slate-700 group-hover:bg-slate-800 text-white rounded-lg py-2 font-semibold">مشاهدة</button>
+      </form>
+    </div>
+  </div>
+</div>
+</body>
+</html>
